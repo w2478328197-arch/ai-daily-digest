@@ -1,0 +1,61 @@
+# ============================================================
+# 推送渠道配置
+# 支持多渠道同时开启（全部或按需启用）
+# ============================================================
+
+publishers:
+  # -------------------------------
+  # 飞书（推荐）
+  # -------------------------------
+  feishu:
+    enabled: true
+    # 云文档推送（创建/更新文档）
+    cloud_doc:
+      enabled: true
+      token: "${FEISHU_DOC_TOKEN}"      # 飞书云文档 Token（可选，不填则每次新建）
+      folder_token: "${FEISHU_FOLDER_TOKEN}"  # 目标文件夹 Token
+
+    # 群聊机器人推送（卡片消息）
+    bot:
+      enabled: true
+      webhook_url: "${FEISHU_WEBHOOK_URL}"
+      bot_name: "AI 日报"
+      mention_list: []   # 要 @ 的用户，如 ["lizhaoxin", "wangchen"]
+
+  # -------------------------------
+  # 企业微信
+  # -------------------------------
+  wecom:
+    enabled: false
+    webhook_url: "${WECOM_WEBHOOK_URL}"
+    key: "${WECOM_KEY}"
+
+  # -------------------------------
+  # Telegram
+  # -------------------------------
+  telegram:
+    enabled: false
+    bot_token: "${TELEGRAM_BOT_TOKEN}"
+    chat_id: "${TELEGRAM_CHAT_ID}"
+
+  # -------------------------------
+  # Email
+  # -------------------------------
+  email:
+    enabled: false
+    smtp_host: "smtp.gmail.com"
+    smtp_port: 587
+    smtp_user: "${EMAIL_USER}"
+    smtp_password: "${EMAIL_PASSWORD}"
+    from_addr: "${EMAIL_FROM}"
+    to_addrs:
+      - "${EMAIL_TO}"
+    use_tls: true
+
+  # -------------------------------
+  # 本地文件（始终保存）
+  # -------------------------------
+  local_file:
+    enabled: true
+    output_dir: "./output"
+    filename_pattern: "{date}_{digest_name}.md"

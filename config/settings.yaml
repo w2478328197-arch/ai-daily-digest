@@ -1,0 +1,84 @@
+# ============================================================
+# 基础设置
+# ============================================================
+
+# 日报元数据
+digest:
+  name: "AI Daily Digest"
+  title: "📰 AI 驱动的信息日报"
+  language: "zh-CN"           # 输出语言（AI 翻译/总结的目标语言）
+  lookback_days: 1           # 向前追溯天数
+  max_items: 30              # 单次最多处理条数
+
+# ============================================================
+# AI 总结设置（核心功能）
+# ============================================================
+ai:
+  provider: "openai"          # openai | gemini | deepseek | anthropic
+
+  # OpenAI
+  openai:
+    model: "gpt-4o-mini"
+    api_key: "${OPENAI_API_KEY}"
+    base_url: "https://api.openai.com/v1"  # 可填代理地址
+
+  # Google Gemini
+  gemini:
+    model: "gemini-2.0-flash"
+    api_key: "${GEMINI_API_KEY}"
+
+  # DeepSeek
+  deepseek:
+    model: "deepseek-chat"
+    api_key: "${DEEPSEEK_API_KEY}"
+    base_url: "https://api.deepseek.com/v1"
+
+  # Anthropic
+  anthropic:
+    model: "claude-3-5-haiku"
+    api_key: "${ANTHROPIC_API_KEY}"
+
+  # 总结 Prompt 模板
+  summary_prompt: |
+    你是一位专业的内容编辑。请为以下文章生成一段简洁的中文摘要。
+
+    要求：
+    - 2-4 句话，20-80 字
+    - 涵盖文章的核心发现、方法或观点
+    - 用普通说明文语气，不夸张，不臆测
+    - 直接切入主题，不要"本文介绍了..."
+
+    文章标题：{title}
+    文章内容：{content}
+
+    摘要：
+
+  # 每批处理数量（控制 API 调用频率）
+  batch_size: 5
+
+  # 失败重试次数
+  max_retries: 2
+
+  # 超时（秒）
+  timeout: 30
+
+# ============================================================
+# 渲染设置
+# ============================================================
+renderer:
+  format: "markdown"          # markdown | html
+  date_format: "%Y年%m月%d日"
+  timezone: "Asia/Shanghai"
+
+  # Markdown 模板
+  template: |
+    # {title}
+
+    📅 **{date} · {source_count} 条更新**
+
+    ---
+
+    {items}
+
+    ---
+    *由 AI Daily Digest 自动生成 · {time}*

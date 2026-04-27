@@ -1,0 +1,57 @@
+# 运动科学日报 RSS 配置示例
+# 复制到 config/feeds.yaml 使用
+
+feeds:
+  # 健身博主
+  - name: "Jeff Nippard (Science Explained)"
+    url: "https://www.youtube.com/feeds/videos.xml?channel_id=UCnyZciwiD3D5DzYRJVRd38Q"
+    category: "健身科普"
+    trust: true
+
+  - name: "Bryan Johnson (Blueprint)"
+    url: "https://www.youtube.com/feeds/videos.xml?channel_id=UCvjgEDvS4XispNqMnDVK9Xg"
+    category: "抗衰老"
+    trust: true
+
+  - name: "Andy Galpin (Human Performance)"
+    url: "https://www.youtube.com/feeds/videos.xml?channel_id=UC7DUCi5DvMhxR6WGzHN4yzg"
+    category: "运动科学"
+    trust: true
+
+  # 智能健身 / 可穿戴
+  - name: "Garmin YouTube"
+    url: "https://www.youtube.com/feeds/videos.xml?channel_id=UCqOTeVJjm9SSJjkXyKjtT7g"
+    category: "智能穿戴"
+
+  - name: "Whoop YouTube"
+    url: "https://www.youtube.com/feeds/videos.xml?channel_id=UCCbS9DQLbT0qzSYN9YqK-Vg"
+    category: "运动可穿戴"
+
+  # 科研论文
+  - name: "Sports Biomechanics (PubMed)"
+    url: "https://pubmed.ncbi.nlm.nih.gov/rss/search/?title=Sports%20Biomechanics&sort=date"
+    category: "运动生物力学"
+    trust: false
+
+  - name: "Exercise Science (PubMed)"
+    url: "https://pubmed.ncbi.nlm.nih.gov/rss/search/?title=Exercise%20Science&sort=date"
+    category: "运动科学"
+    trust: false
+
+filters:
+  include:
+    - "biomechanics"
+    - "strength"
+    - "muscle"
+    - "training"
+    - "exercise"
+    - "performance"
+    - "wearable"
+    - "运动"
+    - "训练"
+    - "健身"
+    - "智能"
+  exclude:
+    - "political"
+    - "celebrity"
+    - "giveaway"

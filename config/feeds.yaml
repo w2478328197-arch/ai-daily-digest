@@ -1,0 +1,96 @@
+# ============================================================
+# RSS 订阅源配置
+# 支持 RSS 2.0 / Atom 格式，可按分类组织
+# ============================================================
+
+feeds:
+  # 运动科学 / 健身博主
+  - name: "Jeff Nippard (Science Explained)"
+    url: "https://www.youtube.com/feeds/videos.xml?channel_id=UCnyZciwiD3D5DzYRJVRd38Q"
+    category: "健身科普"
+    trust: true  # true = 跳过 AI 检测直接通过
+
+  - name: "Bryan Johnson (Blueprint)"
+    url: "https://www.youtube.com/feeds/videos.xml?channel_id=UCvjgEDvS4XispNqMnDVK9Xg"
+    category: "抗衰老"
+    trust: true
+
+  - name: "Andy Galpin (Human Performance)"
+    url: "https://www.youtube.com/feeds/videos.xml?channel_id=UC7DUCi5DvMhxR6WGzHN4yzg"
+    category: "运动科学"
+    trust: true
+
+  - name: "The Quantified Scientist"
+    url: "https://www.youtube.com/feeds/videos.xml?channel_id=UCde6DCT9D7-Kq向我们eYTCNROA"
+    category: "数据驱动训练"
+    trust: true
+
+  # 行业动态 / 智能健身
+  - name: "Garmin YouTube"
+    url: "https://www.youtube.com/feeds/videos.xml?channel_id=UCqOTeVJjm9SSJjkXyKjtT7g"
+    category: "智能穿戴"
+
+  - name: "Whoop YouTube"
+    url: "https://www.youtube.com/feeds/videos.xml?channel_id=UCCbS9DQLbT0qzSYN9YqK-Vg"
+    category: "运动可穿戴"
+
+  - name: "Tonal YouTube"
+    url: "https://www.youtube.com/feeds/videos.xml?channel_id=UCJ2P"
+    category: "智能力量训练"
+
+  # 科研论文 (PubMed RSS)
+  - name: "Sports Biomechanics (PubMed)"
+    url: "https://pubmed.ncbi.nlm.nih.gov/rss/search/?title=Sports%20Biomechanics&sort=date"
+    category: "运动生物力学"
+    trust: false  # 需要 AI 判断相关性
+
+  - name: "Exercise Science (PubMed)"
+    url: "https://pubmed.ncbi.nlm.nih.gov/rss/search/?title=Exercise%20Science&sort=date"
+    category: "运动科学"
+    trust: false
+
+  # 科技 / AI
+  - name: "Google AI Blog"
+    url: "https://blog.google/technology/ai/rss/"
+    category: "AI"
+    trust: true
+
+  - name: "DeepMind Blog"
+    url: "https://deepmind.com/blog/feed/basic/"
+    category: "AI研究"
+    trust: true
+
+# ============================================================
+# 内容过滤规则
+# ============================================================
+
+filters:
+  # 必须包含的关键词（任一匹配即保留）
+  include:
+    - "biomechanics"
+    - "strength training"
+    - "exercise"
+    - "muscle"
+    - "AI"
+    - "machine learning"
+    - "neural"
+    - "wearable"
+    - "training"
+    - "performance"
+    - "运动"
+    - "训练"
+    - "健身"
+    - "智能"
+
+  # 必须排除的关键词（任一匹配即丢弃）
+  exclude:
+    - "political"
+    - "celebrity gossip"
+    - "unsponsored"
+    - "giveaway"
+    - "sweepstakes"
+
+  # 内容来源信任等级
+  trust_levels:
+    high_priority:
+      - "trust: true"  # 高信任源，降低过滤门槛

@@ -1,0 +1,51 @@
+# 科技新闻日报 RSS 配置示例
+
+feeds:
+  # AI / 科技
+  - name: "Google AI Blog"
+    url: "https://blog.google/technology/ai/rss/"
+    category: "AI"
+    trust: true
+
+  - name: "DeepMind Blog"
+    url: "https://deepmind.com/blog/feed/basic/"
+    category: "AI研究"
+    trust: true
+
+  - name: "OpenAI Blog"
+    url: "https://openai.com/blog/rss/"
+    category: "AI"
+    trust: true
+
+  - name: "TechCrunch"
+    url: "https://techcrunch.com/feed/"
+    category: "科技新闻"
+    trust: false
+
+  - name: "The Verge"
+    url: "https://www.theverge.com/rss/index.xml"
+    category: "科技"
+    trust: false
+
+  # Hacker News
+  - name: "Hacker News Top"
+    url: "https://hnrss.org/frontpage"
+    category: "开发者社区"
+    trust: false
+
+filters:
+  include:
+    - "AI"
+    - "machine learning"
+    - "technology"
+    - "startup"
+    - "tech"
+    - "LLM"
+    - "模型"
+    - "算法"
+    - "人工智能"
+  exclude:
+    - "cryptocurrency"
+    - "NFT"
+    - "gaming"
+    - "political"
